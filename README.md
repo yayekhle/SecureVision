@@ -1,15 +1,17 @@
 <div align="center">
 
-# 🔐 PyGoat Vulnerability Platform
+# 🛡️ SecureVision
 
-**A professional DevSecOps vulnerability management platform for Python projects.**  
-Multi-scanner, real-time dashboard, one-click auto-fix, MITRE ATT&CK mapping, and full remediation tracking.
+### Vulnerability Management Platform
 
-![Python](https://img.shields.io/badge/Python-3.10+-3776ab?style=flat-square&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.111-009688?style=flat-square&logo=fastapi&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-3-003b57?style=flat-square&logo=sqlite&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)
-![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Kali-000000?style=flat-square)
+**A professional DevSecOps platform for Python projects — multi-scanner, real-time dashboard, one-click auto-fix, MITRE ATT&CK mapping, and full remediation tracking.**
+
+[![Python](https://img.shields.io/badge/Python-3.10+-3776ab?style=flat-square&logo=python&logoColor=white)](https://python.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.111-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![SQLite](https://img.shields.io/badge/SQLite-3-003b57?style=flat-square&logo=sqlite&logoColor=white)](https://sqlite.org)
+[![License](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Kali-000000?style=flat-square&logo=linux&logoColor=white)](https://kali.org)
+[![GitHub](https://img.shields.io/badge/GitHub-SecureVision-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/yayekhle/SecureVision)
 
 </div>
 
@@ -17,12 +19,14 @@ Multi-scanner, real-time dashboard, one-click auto-fix, MITRE ATT&CK mapping, an
 
 ## 📌 Overview
 
-PyGoat Vulnerability Platform is a full-stack security tool that scans Python projects for known CVEs using multiple scanners simultaneously, aggregates and deduplicates findings into a single database, and provides a dark-themed web UI to explore, track, and fix vulnerabilities — all with one click.
+**SecureVision** is a full-stack security intelligence platform that scans Python projects for known CVEs using three scanners simultaneously (pip-audit, Trivy, Safety), aggregates and deduplicates all findings into a single SQLite database, and provides a dark-themed web UI to explore, fix, and track every vulnerability — all from one place.
 
-Built for:
+The platform was built around a real workflow: scan → analyse → fix → verify → report.
+
+**Built for:**
 - 🎓 Academic final-year projects (PFE / graduation projects)
-- 🛡️ Cybersecurity labs and demonstrations
-- 🔧 Real DevSecOps workflows on Python codebases
+- 🛡️ Cybersecurity labs and red/blue team demonstrations
+- 🔧 Real DevSecOps pipelines on Python codebases
 
 ---
 
@@ -30,58 +34,52 @@ Built for:
 
 | Feature | Description |
 |---|---|
-| **Multi-Scanner Engine** | Runs pip-audit, Trivy, and Safety (via OSV.dev) simultaneously |
-| **Smart Deduplication** | Same CVE found by multiple scanners counted only once |
-| **One-Click Auto-Fix** | Installs patched versions via pip, updates `requirements.txt`, cleans DB |
-| **Post-Fix Verification** | Read-only rescan confirms what's fixed vs still vulnerable |
-| **MITRE ATT&CK Mapping** | Maps CVEs to ATT&CK tactics and techniques |
-| **Remediation Tracking** | Per-package status tracking (Open / In-Progress / Fixed / Accepted Risk) |
+| **Multi-Scanner Engine** | Runs pip-audit, Trivy, and Safety (OSV.dev) simultaneously or individually |
+| **Smart Deduplication** | Same CVE found by multiple scanners is counted only once |
+| **One-Click Auto-Fix** | Detects your venv, installs patched versions, updates `requirements.txt`, cleans DB |
+| **Post-Fix Verification** | Read-only rescan confirms what's fixed vs still vulnerable — no DB inflation |
+| **MITRE ATT&CK Mapping** | Maps CVEs to MITRE tactics and techniques |
+| **Remediation Tracking** | Per-package status (Open / In-Progress / Fixed / Accepted Risk) with progress bar |
 | **SBOM Generation** | Software Bill of Materials via CycloneDX |
 | **Risk Scoring** | CVSS-based package risk scores with visual ranking |
-| **Export** | CSV, PDF, and fixed `requirements.txt` export |
-| **LAN Accessible** | Serve to any device on the same network with zero config |
-| **Dark Cyberpunk UI** | Responsive dashboard with Chart.js charts and real-time stats |
+| **Export** | CSV, PDF report, and fixed `requirements.txt` download |
+| **LAN Accessible** | Serve to any device on the same network — zero config |
+| **Dark UI** | Responsive dashboard with Chart.js charts, real-time stats |
 
 ---
 
-## 🖥️ Screenshots
+## 🖥️ Dashboard
 
-> Dashboard — severity distribution, scanner coverage, top vulnerable packages
+![SecureVision Dashboard](https://raw.githubusercontent.com/yayekhle/SecureVision/main/docs/dashboard.png)
 
-```
-Critical: 7 | High: 19 | Medium: 31 | Low: 3 | Total CVEs: 60 | Packages: 5
-```
-
-> One-Click Fix — executes pip install, updates requirements.txt, removes fixed rows from DB
-
-> Remediation Tracking — 100% progress bar when all packages are marked Fixed
+> **Security Dashboard** — live severity counters, scanner coverage bar chart, top vulnerable packages, and a recent CVE feed. The example above shows a real scan of the PyGoat project: **105 CVEs** across **20 packages**, with Critical (20), High (40), Medium (33), Low (12) breakdown.
 
 ---
 
 ## 🗂️ Project Structure
 
 ```
-PyGoat-V4/
+SecureVision/
 ├── backend/
-│   ├── app.py                    # FastAPI app entry point
+│   ├── app.py                    # FastAPI application entry point
 │   ├── database.py               # SQLAlchemy models (Vulnerability, Package, ScanHistory, SBOM)
-│   ├── requirements.txt          # Backend dependencies
+│   ├── requirements.txt          # Backend Python dependencies
 │   ├── routes/
-│   │   ├── vulnerabilities.py    # CVE list, stats, dashboard
+│   │   ├── vulnerabilities.py    # CVE list, stats, dashboard endpoints
 │   │   ├── scanners.py           # Scan trigger endpoints (pip-audit, trivy, safety)
-│   │   ├── remediation.py        # Remediation advisor, pip commands
-│   │   ├── analytics.py          # Fix executor, tracking, MITRE, rescan
+│   │   ├── remediation.py        # Remediation advisor, pip fix commands
+│   │   ├── analytics.py          # One-click fix, tracking, MITRE ATT&CK, rescan
 │   │   ├── sbom.py               # SBOM generation and export
 │   │   └── features.py           # Feature flags
 │   └── parsers/
 │       ├── pip_audit_parser.py   # pip-audit JSON → DB
 │       ├── trivy_parser.py       # Trivy JSON → DB
-│       └── safety_sbom_parser.py # OSV API + Safety JSON → DB
+│       └── safety_sbom_parser.py # OSV.dev API → DB
 ├── frontend/
 │   ├── index.html                # Single-page application shell
 │   └── static/
-│       ├── app.js                # All frontend logic and API calls
-│       └── style.css             # Dark cyberpunk theme
+│       ├── app.js                # All UI logic and API calls
+│       └── style.css             # Dark theme
 ├── reports/
 │   ├── pip-audit/                # pip-audit JSON output files
 │   ├── trivy/                    # Trivy JSON output files
@@ -89,7 +87,7 @@ PyGoat-V4/
 │   └── sbom/                     # CycloneDX SBOM files
 ├── scripts/
 │   ├── scan_all.sh               # Run all scanners in sequence
-│   └── start_platform.sh         # Start backend + frontend
+│   └── start_platform.sh         # Start backend + frontend together
 └── Makefile                      # Convenience targets
 ```
 
@@ -101,20 +99,24 @@ PyGoat-V4/
 
 - Python 3.10+
 - `pip` / `pip3`
-- Optional (but recommended): `trivy` for OS-level CVE scanning
+- Trivy (optional but recommended for full OS-level scanning)
 
-### 1. Clone and Install
+### 1. Clone
 
 ```bash
-git clone https://github.com/your-username/pygoat-vulnerability-platform.git
-cd pygoat-vulnerability-platform/PyGoat-V4
+git clone https://github.com/yayekhle/SecureVision.git
+cd SecureVision
+```
 
+### 2. Install
+
+```bash
 make install
 ```
 
-This creates a `.venv` virtual environment and installs all backend dependencies plus `pip-audit` and `safety`.
+This creates a `.venv` virtual environment and installs all backend dependencies, pip-audit, and safety automatically.
 
-### 2. Start the Platform
+### 3. Start
 
 ```bash
 make start
@@ -131,7 +133,7 @@ python -m uvicorn backend.app:app --host 0.0.0.0 --port 8001 --reload
 cd frontend && python3 -m http.server 8080 --bind 0.0.0.0
 ```
 
-### 3. Open in Browser
+### 4. Open
 
 ```
 Local:  http://localhost:8080
@@ -145,7 +147,9 @@ API:    http://localhost:8001/api/docs
 
 ### Via the UI
 
-Go to the **Scanners** page, enter your project path (e.g. `/home/user/pygoat`), and click the scanner you want to run.
+Go to **Scanners** in the sidebar, enter your project path (e.g. `/home/user/pygoat`), and click **Run All Scans** — or trigger individual scanners.
+
+You can also click **Run All Scans** from the bottom of the sidebar on any page.
 
 ### Via the Makefile
 
@@ -153,38 +157,38 @@ Go to the **Scanners** page, enter your project path (e.g. `/home/user/pygoat`),
 make scan
 ```
 
-### Via the API directly
+### Via the API
 
 ```bash
-# Run all scanners at once
+# All scanners at once
 curl -X POST "http://localhost:8001/scan/run?target_path=/home/user/pygoat"
 
-# Run individual scanners
+# Individual scanners
 curl -X POST "http://localhost:8001/scan/pip-audit?target_path=/home/user/pygoat"
 curl -X POST "http://localhost:8001/scan/safety?target_path=/home/user/pygoat"
 curl -X POST "http://localhost:8001/scan/trivy?target_path=/home/user/pygoat"
 ```
 
-> **Note:** `safety` uses the free OSV.dev API directly — no Safety API key required.
+> Safety uses the free [OSV.dev](https://osv.dev) API — no API key required.
 
 ---
 
 ## 🔧 One-Click Fix
 
-The **One-Click Fix** page (`/fix-script`) is the core remediation workflow:
+The **One-Click Fix** page is the core remediation workflow:
 
-1. Enter your project path in the input box (e.g. `/home/user/pygoat`)
-2. Click **Dry Run** to preview what will be installed
+1. Enter your project path (e.g. `/home/user/pygoat`)
+2. Click **Dry Run** to preview what will be installed without making changes
 3. Click **Execute Fixes** to:
-   - Auto-detect your project's virtualenv (searches recursively for `pyvenv.cfg`)
-   - Run `pip install <package>>=<best_fix_version> --upgrade` for each vulnerable package
-   - Update `requirements.txt` with the new pinned versions
-   - Delete fixed package rows from the database
-4. Click **Rescan After Fix** to verify which packages are confirmed fixed vs still vulnerable (read-only — does not modify the database)
+   - Auto-detect the project virtualenv (deep recursive search for `pyvenv.cfg`)
+   - Run `pip install <package>>=<best_fix_version> --upgrade` for every vulnerable package
+   - Rewrite `requirements.txt` with the new safe pinned versions
+   - Remove fixed package rows from the database immediately
+4. Click **Rescan After Fix** to verify — read-only, nothing is written to the DB
 
 ### How the best fix version is chosen
 
-Trivy reports multiple fix versions as a comma-separated string (e.g. `"6.0.4, 5.2.13, 4.2.30"` for Django). The platform parses all candidates using `packaging.version.Version` and selects the **highest valid version** — so Django will always get `pip install 'django>=6.0.4'`.
+Trivy reports multiple fix versions as a comma-separated string (e.g. `"6.0.4, 5.2.13, 4.2.30"` for Django). SecureVision splits on commas, parses each candidate with `packaging.version.Version`, and picks the **highest valid version** — so Django will correctly use `pip install 'django>=6.0.4'`.
 
 ---
 
@@ -196,23 +200,23 @@ Trivy reports multiple fix versions as a comma-separated string (e.g. `"6.0.4, 5
 pip install pip-audit
 ```
 
-Scans `requirements.txt` against the OSV and PyPI Advisory databases.
+Scans `requirements.txt` and installed packages against the OSV and PyPI Advisory databases.
 
-### Safety (OSV.dev — no API key needed)
+### Safety (built-in — no key needed)
 
-Built in — uses the free `https://api.osv.dev/v1/query` endpoint directly. No account or key required.
+Uses the free `https://api.osv.dev/v1/query` endpoint. No account or API key required. Automatically available once the platform is running.
 
 ### Trivy
 
 ```bash
-# Kali / Debian
+# Kali / Debian / Ubuntu
 sudo apt install trivy
 
-# Or via install script
+# Universal install script
 curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
 ```
 
-Trivy performs a full filesystem scan including OS packages and Python libraries with NVD CVSS scores.
+Performs a full filesystem scan with NVD-sourced CVSS scores including OS packages and Python libraries.
 
 ### CycloneDX SBOM
 
@@ -220,53 +224,57 @@ Trivy performs a full filesystem scan including OS packages and Python libraries
 pip install cyclonedx-bom
 ```
 
-Used by the SBOM page to generate a Software Bill of Materials for your project.
+Generates a Software Bill of Materials for the SBOM viewer page.
 
 ---
 
 ## 📊 UI Pages
 
-| Page | Description |
-|---|---|
-| **Dashboard** | Live CVE counts, severity donut chart, scanner bar chart, top vulnerable packages, recent CVEs |
-| **Vulnerabilities** | Full CVE table with search, filter by severity/scanner, sortable columns, details modal |
-| **Packages** | Package risk ranking, CVSS scores, vulnerability count, compare tool |
-| **Remediation** | Per-package pip fix commands, CVE list, export fixed `requirements.txt` |
-| **Compliance** | Compliance framework overview |
-| **MITRE ATT&CK** | Maps CVEs to MITRE tactics and techniques |
-| **One-Click Fix** | Automated fix executor with dry-run, execute, verify, and rescan |
-| **Tracking** | Remediation progress tracker (Open / In-Progress / Fixed / Accepted Risk), 0–100% progress bar |
-| **Scanners** | Scanner availability status, trigger individual scans |
-| **SBOM** | Software Bill of Materials viewer and JSON/CSV export |
-| **Reports** | List of raw scanner JSON report files |
-| **History** | Scan history log with timestamps and vulnerability counts |
+| Page | Section | Description |
+|---|---|---|
+| **Dashboard** | Overview | Live CVE counters, severity donut chart, scanner coverage bars, top vulnerable packages, recent CVE feed |
+| **Vulnerabilities** | Findings | Full CVE table — search, filter by severity/scanner, sortable columns, details modal |
+| **Packages** | Findings | Package risk ranking by CVSS score, vulnerability count, compare tool |
+| **Remediation** | Findings | Per-package pip fix commands, full CVE list, export fixed `requirements.txt` |
+| **Compliance** | Intelligence | OWASP compliance framework overview |
+| **MITRE ATT&CK** | Intelligence | Maps CVEs to MITRE tactics and techniques |
+| **One-Click Fix** | Intelligence | Automated fix executor — dry-run, execute, verify, rescan |
+| **Rem. Tracking** | Intelligence | Remediation progress tracker with 0–100% progress bar |
+| **Scanners** | Operations | Scanner availability status, trigger scans per scanner |
+| **SBOM** | Operations | Software Bill of Materials viewer, JSON/CSV export |
+| **Reports** | Operations | Raw scanner JSON report files, PDF export |
+| **Scan History** | Operations | Historical scan log with timestamps and CVE counts |
 
 ---
 
 ## 🔌 API Reference
 
-All endpoints are available at `http://localhost:8001` and documented interactively at `http://localhost:8001/api/docs`.
+All endpoints are served at `http://localhost:8001` and fully documented at:
+
+```
+http://localhost:8001/api/docs
+```
 
 ### Vulnerabilities
 
 | Method | Endpoint | Description |
 |---|---|---|
-| `GET` | `/vulnerabilities` | List CVEs with optional filters (`severity`, `scanner`, `package`, `search`, pagination) |
+| `GET` | `/vulnerabilities` | List CVEs — filter by `severity`, `scanner`, `package`, `search`, pagination |
 | `GET` | `/stats` | Aggregated severity counts |
-| `GET` | `/dashboard/stats` | Full dashboard data (charts, top packages, recent CVEs) |
-| `GET` | `/packages` | Package list with risk scores |
-| `DELETE` | `/vulnerabilities/clear` | Clear all vulnerability data from DB |
-| `POST` | `/vulnerabilities/dedup` | Remove duplicate rows from DB |
+| `GET` | `/dashboard/stats` | Full dashboard payload (charts, top packages, recent CVEs) |
+| `GET` | `/packages` | Packages with risk scores |
+| `DELETE` | `/vulnerabilities/clear` | Wipe all vulnerability data from DB |
+| `POST` | `/vulnerabilities/dedup` | Remove exact duplicate rows |
 
 ### Scanners
 
 | Method | Endpoint | Description |
 |---|---|---|
-| `POST` | `/scan/pip-audit?target_path=...` | Run pip-audit on a project |
-| `POST` | `/scan/safety?target_path=...` | Run Safety/OSV scan |
+| `POST` | `/scan/pip-audit?target_path=...` | Run pip-audit |
+| `POST` | `/scan/safety?target_path=...` | Run Safety via OSV.dev |
 | `POST` | `/scan/trivy?target_path=...` | Run Trivy filesystem scan |
 | `POST` | `/scan/run?target_path=...` | Run all scanners |
-| `GET` | `/scanners/status` | Check which scanners are installed |
+| `GET` | `/scanners/status` | Check installed scanners |
 | `GET` | `/scan-history` | Historical scan records |
 | `GET` | `/reports` | List saved report files |
 
@@ -276,20 +284,20 @@ All endpoints are available at `http://localhost:8001` and documented interactiv
 |---|---|---|
 | `GET` | `/remediation` | Per-package fix advice with pip commands |
 | `GET` | `/remediation/pip-requirements` | Download fixed `requirements.txt` |
-| `GET` | `/fix-script` | Fix plan data (packages, CVEs, best fix versions) |
+| `GET` | `/fix-script` | Fix plan (packages, CVEs, best fix versions) |
 | `GET` | `/fix-script/download` | Download the generated `.sh` fix script |
 | `POST` | `/fix-script/execute?target_path=...&dry_run=false` | Execute fixes via pip |
-| `POST` | `/fix-script/verify?target_path=...` | Verify installed versions vs required fixes |
-| `POST` | `/fix-script/rescan?target_path=...` | Read-only post-fix verification (no DB writes) |
+| `POST` | `/fix-script/verify?target_path=...` | Verify installed versions vs required |
+| `POST` | `/fix-script/rescan?target_path=...` | Read-only post-fix check (no DB writes) |
 
 ### Tracking & Analytics
 
 | Method | Endpoint | Description |
 |---|---|---|
 | `GET` | `/tracking` | Remediation tracking status per package |
-| `POST` | `/tracking/update?package=...&status=...` | Update a package's tracking status |
-| `GET` | `/tracking/export/csv` | Export tracking data as CSV |
-| `GET` | `/mitre` | MITRE ATT&CK mapping for known CVEs |
+| `POST` | `/tracking/update?package=...&status=...` | Update a package status |
+| `GET` | `/tracking/export/csv` | Export tracking as CSV |
+| `GET` | `/mitre` | MITRE ATT&CK CVE mapping |
 
 ### SBOM
 
@@ -307,37 +315,36 @@ All endpoints are available at `http://localhost:8001` and documented interactiv
 
 ```
 vulnerabilities
-├── id              INTEGER  PRIMARY KEY
-├── package_name    STRING   (e.g. "django")
-├── current_version STRING   (e.g. "4.2")
-├── vulnerability_id STRING  (e.g. "CVE-2025-64459")
-├── severity        STRING   (critical / high / medium / low / unknown)
-├── fixed_version   STRING   (e.g. "4.2.30")
-├── scanner         STRING   (pip-audit / safety / trivy)
-├── description     TEXT
-├── cvss_score      FLOAT
-└── published_date  STRING
+├── id               INTEGER   PRIMARY KEY
+├── package_name     STRING    e.g. "django"
+├── current_version  STRING    e.g. "4.2"
+├── vulnerability_id STRING    e.g. "CVE-2025-64459"
+├── severity         STRING    critical / high / medium / low / unknown
+├── fixed_version    STRING    e.g. "4.2.30" or "6.0.4, 5.2.13, 4.2.30"
+├── scanner          STRING    pip-audit / safety / trivy
+├── description      TEXT
+├── cvss_score       FLOAT
+└── published_date   STRING
 
 packages
-├── id         INTEGER  PRIMARY KEY
-├── name       STRING
-├── version    STRING
-└── risk_score FLOAT
-
-scan_history
-├── id                    INTEGER  PRIMARY KEY
-├── scanner               STRING
-├── scan_date             DATETIME
-├── vulnerabilities_found INTEGER
-├── duration              FLOAT
-└── status                STRING
-
-sbom_components
 ├── id          INTEGER  PRIMARY KEY
 ├── name        STRING
 ├── version     STRING
-├── purl        STRING
-└── ...
+└── risk_score  FLOAT
+
+scan_history
+├── id                     INTEGER   PRIMARY KEY
+├── scanner                STRING
+├── scan_date              DATETIME
+├── vulnerabilities_found  INTEGER
+├── duration               FLOAT
+└── status                 STRING
+
+sbom_components
+├── id       INTEGER  PRIMARY KEY
+├── name     STRING
+├── version  STRING
+└── purl     STRING
 ```
 
 ---
@@ -350,7 +357,7 @@ Browser (port 8080)
        ▼
   index.html  ──►  app.js  ──►  style.css
        │
-       │  REST API calls (auto-detects host)
+       │  REST API calls (auto-detects backend host)
        ▼
 FastAPI Backend (port 8001, 0.0.0.0)
        │
@@ -363,33 +370,32 @@ FastAPI Backend (port 8001, 0.0.0.0)
        └── /sbom/*           ◄── sbom.py
               │
               ▼
-       SQLite (pygoat_vuln.db)
+       SQLite  (securevision.db)
               │
-       ┌──────┴───────────────┐
-       │                      │
-  Parsers                  Direct API
-  ├── pip_audit_parser.py   └── OSV.dev (safety)
+       ┌──────┴────────────────┐
+       │                       │
+  Parsers                   Direct API
+  ├── pip_audit_parser.py    └── OSV.dev (safety)
   ├── trivy_parser.py
   └── safety_sbom_parser.py
 ```
 
-The frontend auto-detects the backend URL:
+The frontend auto-detects the backend URL — no hardcoded IPs:
 ```js
 const API_BASE = `${window.location.protocol}//${window.location.hostname}:8001`;
 ```
-No hardcoded IPs — works locally and over LAN with zero configuration.
 
 ---
 
 ## 🚀 LAN Deployment
 
-No extra configuration needed. Because the backend binds to `0.0.0.0` and CORS is open, any device on the same network can access the platform:
+The backend binds to `0.0.0.0` with open CORS — any device on the same network can access the platform:
 
 ```bash
 # Find your IP
 ip a | grep inet
 
-# Access from another device
+# Any device on the network can open:
 http://192.168.x.x:8080
 ```
 
@@ -398,68 +404,26 @@ http://192.168.x.x:8080
 ## 🛠️ Makefile Targets
 
 ```bash
-make install    # Create venv and install all dependencies
-make start      # Start both backend and frontend
-make backend    # Start backend API only (port 8001)
-make frontend   # Start frontend only (port 8080)
+make install    # Create .venv and install all dependencies
+make start      # Start backend + frontend together
+make backend    # Start backend API only  (port 8001)
+make frontend   # Start frontend only     (port 8080)
 make scan       # Run all security scanners
 make clean      # Delete database and all report files
-make help       # Show this help
+make help       # Show all targets
 ```
-
----
-
-## 🐛 Troubleshooting
-
-| Problem | Solution |
-|---|---|
-| `API Offline` badge in UI | Make sure backend is running: `make backend` |
-| No vulnerabilities shown | Run a scan first via Scanners page or `make scan` |
-| Scanner not available | Install it: `pip install pip-audit`, `sudo apt install trivy` |
-| Django fix command fails | The platform now parses all fix versions and picks the highest — ensure pip and the venv are correctly detected |
-| Duplicate packages in Tracking | Clear DB with `DELETE /vulnerabilities/clear` and rescan |
-| Port already in use | Change port in `backend/app.py` and `frontend/static/app.js` |
-| Venv not detected | The platform searches recursively for `pyvenv.cfg` — ensure your venv is inside the project folder |
-
----
-
-## 🧰 Tech Stack
-
-| Layer | Technology |
-|---|---|
-| Backend | Python 3.10+, FastAPI, Uvicorn |
-| Database | SQLite 3, SQLAlchemy ORM |
-| Frontend | Vanilla JS (ES2020), Chart.js |
-| Styling | Custom CSS, JetBrains Mono, Rajdhani |
-| Scanners | pip-audit, Trivy, Safety/OSV.dev, CycloneDX |
-| Packaging | `packaging` library for version comparison |
-| HTTP | `urllib.request` for OSV API calls |
-
----
-
-## 📄 License
-
-MIT — Free to use, modify, and distribute for education, research, and personal projects.
-
----
-
-<div align="center">
-
-Built with 🖤 for cybersecurity education and DevSecOps workflows.
-
-</div>
 
 ---
 
 ## 📦 Dependencies
 
-### Backend (`backend/requirements.txt`)
+### Backend
 
 | Package | Purpose |
 |---|---|
 | `fastapi` | REST API framework |
 | `uvicorn` | ASGI server |
-| `sqlalchemy` | ORM and DB management |
+| `sqlalchemy` | ORM and database management |
 | `packaging` | Version parsing and comparison |
 | `requests` | HTTP client for OSV.dev API |
 | `python-multipart` | File upload support |
@@ -471,7 +435,7 @@ Built with 🖤 for cybersecurity education and DevSecOps workflows.
 |---|---|---|
 | `pip-audit` | `pip install pip-audit` | Python CVE audit via PyPI/OSV |
 | `trivy` | `sudo apt install trivy` | Full filesystem + OS CVE scan |
-| `safety` | Built-in via OSV.dev API | No install needed |
+| `safety` | Built-in (OSV.dev) | No install needed |
 | `cyclonedx-bom` | `pip install cyclonedx-bom` | SBOM generation |
 
 ---
@@ -479,66 +443,72 @@ Built with 🖤 for cybersecurity education and DevSecOps workflows.
 ## 🔄 Typical Workflow
 
 ```
-1. Start the platform          →  make start
-2. Run all scanners            →  Scanners page → Run All  (or make scan)
-3. Review vulnerabilities      →  Vulnerabilities page (filter by severity)
-4. Check remediation plan      →  Remediation Advisor page
-5. Execute one-click fix       →  One-Click Fix → enter path → Execute Fixes
-6. Verify fixes applied        →  One-Click Fix → Rescan After Fix
-7. Update tracking status      →  Tracking page → mark packages Fixed
-8. Export report               →  Reports page → Download PDF / CSV
+1. Start the platform      →  make start
+2. Run all scanners        →  Scanners page → Run All Scans
+3. Review findings         →  Vulnerabilities page (filter by severity)
+4. Check fix plan          →  Remediation Advisor page
+5. Execute one-click fix   →  One-Click Fix → enter path → Execute Fixes
+6. Verify fixes            →  One-Click Fix → Rescan After Fix
+7. Update status           →  Rem. Tracking → mark packages Fixed
+8. Export report           →  Reports page → PDF / CSV
 ```
 
 ---
 
 ## 🔐 Security Notes
 
-- This platform is intended for **local or LAN use only**. Do not expose it to the public internet.
-- CORS is set to `allow_origins=["*"]` — fine for a lab environment, restrict it for production.
-- The SQLite database (`pygoat_vuln.db`) stores CVE data only — no credentials or secrets.
-- The One-Click Fix runs `pip install` commands on your local system — always review the Dry Run output first.
-- The `safety` scanner uses the public [OSV.dev](https://osv.dev) API — no data about your code is sent, only package names and versions.
+- Intended for **local or LAN use only** — do not expose to the public internet.
+- CORS is set to `allow_origins=["*"]` — suitable for a lab, restrict for production.
+- The database stores CVE metadata only — no credentials or source code.
+- One-Click Fix runs `pip install` on your local system — always review the Dry Run first.
+- The Safety scanner sends only package names and versions to the public OSV.dev API — no code is transmitted.
 
 ---
 
-## 🧪 Testing the Platform
+## 🧪 Testing with PyGoat
 
-To test with a known-vulnerable project like PyGoat:
+SecureVision was built and tested against [PyGoat](https://github.com/adeyosemanputra/pygoat) — an intentionally vulnerable Django application:
 
 ```bash
-# Clone PyGoat (the intentionally vulnerable Django app)
-git clone https://github.com/adeyosemanputra/pygoat.git /home/user/pygoat-app
+# Clone PyGoat
+git clone https://github.com/adeyosemanputra/pygoat.git /home/user/pygoat
 
-# Set up its old vulnerable dependencies
-cd /home/user/pygoat-app
+# Install its old vulnerable dependencies
+cd /home/user/pygoat
 python3 -m venv venv
 source venv/bin/activate
-pip install -r requirements.txt   # installs old vulnerable versions
+pip install -r requirements.txt
 
-# Now scan it from the platform
-# Go to Scanners page, enter: /home/user/pygoat-app
-# Run All Scanners — you should see dozens of CVEs
+# Scan it from SecureVision
+# → Scanners page → enter: /home/user/pygoat → Run All Scans
 ```
 
-Expected results with the original PyGoat `requirements.txt`:
-- Django 4.2 → 40+ CVEs (critical/high)
-- Werkzeug 2.x → 7 CVEs
-- Jinja2 3.1.x → 5 CVEs
-- requests 2.28.x → 4 CVEs
-- Flask 2.3.x → 1 CVE
+**Expected results with the original PyGoat `requirements.txt`:**
+
+| Package | Version | CVEs | Worst Severity |
+|---|---|---|---|
+| Django | 4.2 | 43 | Critical |
+| cryptography | 39.0.1 | 10+ | High |
+| Werkzeug | 2.1.2 | 7 | High |
+| Pillow | 9.4.0 | 6 | High |
+| urllib3 | 1.26.9 | 5 | High |
+| Jinja2 | 3.1.2 | 5 | Medium |
+| requests | 2.28.2 | 4 | Medium |
+
+Total: ~105 CVEs across 20 packages.
 
 ---
 
 ## 📝 Changelog
 
-### v4 (Current)
-- ✅ One-Click Fix with venv auto-detection (deep recursive search)
-- ✅ `requirements.txt` auto-update after fix
-- ✅ Post-fix read-only rescan (no DB inflation on verify)
-- ✅ Smart fix version parsing — comma-separated trivy versions handled correctly
-- ✅ CVE deduplication across scanners (same CVE from safety + trivy counted once)
-- ✅ Tracking page deduplication (no duplicate package rows)
-- ✅ DB cleanup after successful fix (vulnerability rows removed automatically)
+### v4 — Current
+- ✅ One-Click Fix with deep recursive venv auto-detection
+- ✅ `requirements.txt` rewritten automatically after fix
+- ✅ Post-fix read-only rescan — no DB inflation on verify
+- ✅ Correct fix version parsing — comma-separated trivy strings handled
+- ✅ CVE deduplication across scanners (same CVE from safety + trivy = 1)
+- ✅ Tracking page deduplication — no duplicate package rows
+- ✅ DB cleanup after successful fix — rows removed immediately
 - ✅ MITRE ATT&CK mapping page
 - ✅ PDF and CSV report export
 - ✅ SBOM generation and viewer
@@ -550,9 +520,9 @@ Expected results with the original PyGoat `requirements.txt`:
 - Scan history tracking
 
 ### v2
-- FastAPI backend replacing Flask
-- SQLite database with SQLAlchemy ORM
-- Dark cyberpunk theme
+- FastAPI backend
+- SQLite + SQLAlchemy ORM
+- Dark theme UI
 
 ### v1
 - Basic pip-audit integration
@@ -560,50 +530,77 @@ Expected results with the original PyGoat `requirements.txt`:
 
 ---
 
+## 🐛 Troubleshooting
+
+| Problem | Solution |
+|---|---|
+| `API Offline` badge | Run `make backend` and check port 8001 is not in use |
+| No vulnerabilities shown | Run a scan first — Scanners page → Run All Scans |
+| Scanner not available | `pip install pip-audit` or `sudo apt install trivy` |
+| Django fix command error | Ensure venv is inside the project folder and `pyvenv.cfg` exists |
+| Duplicate packages in Tracking | `DELETE /vulnerabilities/clear` then rescan |
+| Port already in use | Change port in `backend/app.py` and `frontend/static/app.js` |
+| Venv not found | Platform searches recursively — venv must be inside the scanned folder |
+| Remediation Advisor empty | Run a scan first — the advisor reads from the DB |
+
+---
+
 ## 🤝 Contributing
 
-Pull requests are welcome. For major changes, open an issue first to discuss what you'd like to change.
+Pull requests are welcome. For major changes please open an issue first.
 
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/my-feature`
-3. Commit your changes: `git commit -m 'Add my feature'`
-4. Push to the branch: `git push origin feature/my-feature`
-5. Open a Pull Request
+```bash
+git clone https://github.com/yayekhle/SecureVision.git
+cd SecureVision
+git checkout -b feature/my-feature
+# make your changes
+git commit -m "Add my feature"
+git push origin feature/my-feature
+# open a Pull Request on GitHub
+```
 
 ---
 
 ## ❓ FAQ
 
 **Q: Does this work on Windows?**  
-A: The backend and frontend work on Windows, but Trivy and some shell scripts are Linux-native. Recommended environment is Linux (Kali, Ubuntu, Debian).
+A: The Python backend works, but Trivy and the shell scripts are Linux-native. Recommended: Kali Linux, Ubuntu, or Debian.
 
-**Q: Do I need an internet connection?**  
-A: Yes, for scanning — pip-audit and safety query OSV.dev, and trivy downloads its vulnerability database on first run. After that, trivy can work offline with a cached DB.
+**Q: Do I need an internet connection to scan?**  
+A: Yes — pip-audit and safety query OSV.dev, and trivy downloads its vuln DB on first run. After that trivy works offline with a cached DB.
 
 **Q: Can I scan any Python project, not just PyGoat?**  
-A: Yes. Enter any project path that has a `requirements.txt` and optionally a virtualenv. The platform will find the venv automatically.
+A: Yes. Point it at any folder with a `requirements.txt`. The virtualenv is found automatically.
 
-**Q: Why does the CVE count change after running multiple scans?**  
-A: The same CVE can be found by multiple scanners. The platform deduplicates by CVE ID in the Remediation Advisor and analytics views. Raw counts per scanner are shown separately.
+**Q: Why does the CVE count change after multiple scans?**  
+A: The same CVE can be reported by multiple scanners. SecureVision deduplicates by CVE ID — but raw scanner row counts are also shown separately for transparency.
 
-**Q: Why is Django showing 40+ CVEs even after fixing?**  
-A: Django 4.2 has many CVEs fixed across different minor versions (4.2.1, 4.2.15, 4.2.30). The platform picks the highest fix version (currently `6.0.4`) and runs `pip install 'django>=6.0.4'`. After executing the fix and clicking Rescan, the rows for Django should be cleared from the DB.
+**Q: Why does Django show 40+ CVEs after fixing?**  
+A: CVEs are only removed from the DB when Execute Fixes runs successfully and confirms the installed version is ≥ the required fix. If the fix command failed, run it again and check the log.
 
-**Q: The Remediation Advisor shows nothing — what's wrong?**  
-A: Make sure you've run at least one scan first. Go to the Scanners page, enter your project path, and click Run All Scanners.
+**Q: The Remediation Advisor shows nothing.**  
+A: Run a scan first. The advisor reads from the database — if the DB is empty, there is nothing to advise.
+
+---
+
+## 📄 License
+
+MIT — free to use, modify, and distribute for education, research, and personal projects.
 
 ---
 
 ## 📬 Contact
 
-Built by **shad0w** — for academic, research, and DevSecOps use.
+Built by **yayekhle** — [github.com/yayekhle/SecureVision](https://github.com/yayekhle/SecureVision)
 
-> If you use this platform in your academic project or thesis, a mention is appreciated.
+> If you use SecureVision in your academic project or thesis, a mention is appreciated.
 
 ---
 
 <div align="center">
 
-⭐ Star this repo if it helped you &nbsp;|&nbsp; 🐛 Open an issue if something breaks
+⭐ **Star this repo if it helped you** &nbsp;|&nbsp; 🐛 **Open an issue if something breaks**
+
+[View on GitHub →](https://github.com/yayekhle/SecureVision)
 
 </div>
