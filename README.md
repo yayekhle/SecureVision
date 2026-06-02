@@ -47,13 +47,6 @@ The platform was built around a real workflow: scan → analyse → fix → veri
 | **Dark UI** | Responsive dashboard with Chart.js charts, real-time stats |
 
 ---
-
-## 🖥️ Dashboard
-
-![SecureVision Dashboard](https://raw.githubusercontent.com/yayekhle/SecureVision/main/docs/dashboard.png)
-
-> **Security Dashboard** — live severity counters, scanner coverage bar chart, top vulnerable packages, and a recent CVE feed. The example above shows a real scan of the PyGoat project: **105 CVEs** across **20 packages**, with Critical (20), High (40), Medium (33), Low (12) breakdown.
-
 ---
 
 ## 🗂️ Project Structure
